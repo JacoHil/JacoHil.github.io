@@ -3,15 +3,14 @@
 Honest reviews of local food spots in Columbia, SC.
 
 - **Live site:** https://YOUR-USERNAME.github.io/spureatic/
-- **Built by:** Jacob Hilliard (solo project)
+- **Built by:** Jacob Hilliard
 - **Class:** ITEC 362, Introduction to Web Systems, University of South Carolina, Fall 2026
-- No install needed. Use the live link or open `index.html` in a browser.
 
 ## Purpose
 
 - I wanted a full local food website that me and my friends can use to remember how we actually felt about a place, not just "yeah it was good."
 - It also shows other people how we thought about each spot and why, so they can decide if it's worth going.
-- Every place gets scored out of 10 in the same five categories: atmosphere, presentation, service, food, and price valuation. The overall score is the average of those five, so we can compare places fairly.
+- Every place gets scored out of 10 in five categories: atmosphere, presentation, service, food, and price valuation. The overall score is the average of those five, so we can compare places fairly.
 
 ## Who It's For
 
@@ -70,7 +69,7 @@ Honest reviews of local food spots in Columbia, SC.
 
 ## Contributions
 
-- **Jacob Hilliard (only member):** planned the site, made the Figma prototype, wrote the content, built all the HTML, CSS, and JavaScript, tested it, and published it on GitHub Pages
+- **Jacob Hilliard:** planned the site, made the Figma prototype, wrote the content, built all the HTML, CSS, and JavaScript, tested it, and published it on GitHub Pages
 - Hayden Morgan and Lucas show up on the About page as fellow reviewers, but building the website was just me
 
 ## Photo Credits
