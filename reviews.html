@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SpurEatic reviews of Columbia, SC restaurants and cafes, including Halls Chophouse, Hanabi Hibachi, Moa, Que Bueno, Stoner's Pizza Joint, Nibl Dessert and Cafe, and Kaminsky's Dessert Cafe.">
+  <title>SpurEatic | Reviews</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js" defer></script>
+  <script src="reviews.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <p class="logo"><a href="index.html">SpurEatic</a></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="reviews.html" aria-current="page">Reviews</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="suggest.html">Suggest a Place</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="theme-toggle" class="theme-toggle">Dark mode</button>
+  </header>
+
+  <main id="main">
+    <h1>Reviews</h1>
+    <p>Every spot is scored out of 10 in five categories. See <a href="index.html#how-we-rate">How We Rate</a> for what each one means. Jump to <a href="#restaurants">Restaurants</a> or <a href="#cafes">Cafes &amp; Desserts</a>, or <a href="#find">search and filter</a> our reviews.</p>
+
+    <section>
+      <h2>At a Glance</h2>
+      <table>
+        <caption>Overall scores, ranked within each category</caption>
+        <thead>
+          <tr>
+            <th scope="col">Rank</th>
+            <th scope="col">Name</th>
+            <th scope="col">Overall</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="3">Restaurants</th></tr>
+          <tr>
+            <td>1</td>
+            <td><a href="#halls">Halls Chophouse (Columbia)</a></td>
+            <td>8.2/10</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><a href="#hanabi">Hanabi Hibachi</a></td>
+            <td>8.1/10</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><a href="#moa">Moa</a></td>
+            <td>7.4/10</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><a href="#que-bueno">Que Bueno</a></td>
+            <td>7.2/10</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><a href="#stoners">Stoner's Pizza Joint</a></td>
+            <td>6.2/10</td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="3">Cafes &amp; Desserts</th></tr>
+          <tr>
+            <td>1</td>
+            <td><a href="#nibl">Nibl Dessert and Cafe</a></td>
+            <td>8.0/10</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><a href="#kaminskys">Kaminsky's Dessert Cafe</a></td>
+            <td>6.6/10</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="find">
+      <h2>Find a Review</h2>
+      <p class="meta">Price guide: $ is under $15 per person, $$ is $15 to $30, and $$$ is over $30.</p>
+
+      <div class="filters">
+        <div>
+          <label for="search">Search by name or cuisine</label>
+          <input type="search" id="search" placeholder="Try Halls">
+        </div>
+        <div>
+          <label for="type-filter">Type</label>
+          <select id="type-filter">
+            <option value="all">All types</option>
+            <option value="restaurant">Restaurants</option>
+            <option value="cafe">Cafes &amp; Desserts</option>
+          </select>
+        </div>
+        <div>
+          <label for="cuisine-filter">Cuisine</label>
+          <select id="cuisine-filter">
+            <option value="all">All cuisines</option>
+            <option value="Desserts &amp; Coffee">Desserts &amp; Coffee</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Korean">Korean</option>
+            <option value="Mexican">Mexican</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Steakhouse">Steakhouse</option>
+          </select>
+        </div>
+        <div>
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="default">Default order</option>
+            <option value="price-low">Price: low to high</option>
+            <option value="price-high">Price: high to low</option>
+            <option value="score">Overall score: high to low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-buttons">
+        <button type="button" id="reset-filters">Reset</button>
+        <button type="button" id="random-pick">Can't decide? Pick for me</button>
+      </div>
+
+      <p id="result-count" aria-live="polite">Showing 7 of 7 reviews</p>
+      <p id="no-results" class="card" hidden>We haven't reviewed <strong id="searched-name">that</strong> yet. <a id="suggest-link" href="suggest.html">Suggest it</a> and we might try it next!</p>
+      <div id="filtered-out" class="card" hidden>
+        <p id="filtered-message">No reviews match your current filters.</p>
+        <button type="button" id="clear-filters">Clear filters</button>
+      </div>
+    </section>
+
+    <section id="restaurants">
+      <h2>Restaurants</h2>
+
+      <article class="card review" id="halls" data-name="Halls Chophouse" data-type="restaurant" data-cuisine="Steakhouse" data-price="3" data-score="8.2">
+        <h3><a href="https://hallschophousecolumbia.com/" target="_blank" rel="noopener">Halls Chophouse (Columbia)</a></h3>
+        <p class="overall">Overall: 8.2/10</p>
+        <p class="tags">Steakhouse &middot; $$$</p>
+
+        <figure>
+          <img src="images/halls.jpg" alt="A plated steak topped with crispy onions" width="960" height="719">
+          <figcaption>Halls Chophouse, Columbia, SC</figcaption>
+        </figure>
+
+        <button type="button" class="toggle-details" aria-expanded="false" aria-controls="halls-details">Show more</button>
+
+        <div class="details" id="halls-details" hidden>
+          <table>
+            <caption>Halls Chophouse score breakdown</caption>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Atmosphere</th><td>9.2/10</td></tr>
+              <tr><th scope="row">Presentation</th><td>9/10</td></tr>
+              <tr><th scope="row">Service</th><td>10/10</td></tr>
+              <tr><th scope="row">Food</th><td>7/10</td></tr>
+              <tr><th scope="row">Price Valuation</th><td>6/10</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Overall</th><td>8.2/10</td></tr>
+            </tfoot>
+          </table>
+
+          <h4>Highlights</h4>
+          <ul>
+            <li>Free bread</li>
+            <li>Free drinks and ice cream on special occasions</li>
+            <li>The fried green tomatoes and creamed corn are amazing</li>
+          </ul>
+
+          <h4>The Verdict</h4>
+          <p>Halls is the place to go for a special occasion. The service was perfect, and the atmosphere and presentation were close behind. The food was good, but it didn't quite live up to the price tag.</p>
+        </div>
+
+        <p><a href="#main">Back to top</a></p>
+      </article>
+
+      <article class="card review" id="hanabi" data-name="Hanabi Hibachi" data-type="restaurant" data-cuisine="Japanese" data-price="2" data-score="8.1">
+        <h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Hanabi+Hibachi+Columbia+SC" target="_blank" rel="noopener">Hanabi Hibachi</a></h3>
+        <p class="overall">Overall: 8.1/10</p>
+        <p class="tags">Japanese &middot; $$</p>
+
+        <figure>
+          <img src="images/hanabi.jpg" alt="A hibachi chef cooking fried rice, shrimp, steak, and vegetables on the grill" width="960" height="640" loading="lazy">
+          <figcaption>Hanabi Hibachi, Columbia, SC</figcaption>
+        </figure>
+
+        <button type="button" class="toggle-details" aria-expanded="false" aria-controls="hanabi-details">Show more</button>
+
+        <div class="details" id="hanabi-details" hidden>
+          <table>
+            <caption>Hanabi Hibachi score breakdown</caption>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Atmosphere</th><td>8.4/10</td></tr>
+              <tr><th scope="row">Presentation</th><td>8/10</td></tr>
+              <tr><th scope="row">Service</th><td>10/10</td></tr>
+              <tr><th scope="row">Food</th><td>7/10</td></tr>
+              <tr><th scope="row">Price Valuation</th><td>7/10</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Overall</th><td>8.1/10</td></tr>
+            </tfoot>
+          </table>
+
+          <h4>Highlights</h4>
+          <ul>
+            <li>Perfect 10/10 for service</li>
+            <li>The chefs have fun with their work and put on a show</li>
+            <li>Our go-to for birthdays and special occasions</li>
+          </ul>
+
+          <h4>The Verdict</h4>
+          <p>I love Hanabi. I've been there a few times, mostly on birthdays, and always had a great time. The chefs seem to enjoy what they do and have fun with their work. I even got relationship advice my freshman year when I was hung up on a girl. Overall, it's a great place for special occasions, but it might be out of my budget for a biweekly outing.</p>
+        </div>
+
+        <p><a href="#main">Back to top</a></p>
+      </article>
+
+      <article class="card review" id="moa" data-name="Moa" data-type="restaurant" data-cuisine="Korean" data-price="3" data-score="7.4">
+        <h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Moa+Korean+Columbia+SC" target="_blank" rel="noopener">Moa</a></h3>
+        <p class="overall">Overall: 7.4/10</p>
+        <p class="tags">Korean &middot; $$$</p>
+
+        <figure>
+          <img src="images/moa.jpg" alt="Thin slices of raw beef on a tabletop grill, surrounded by small bowls of Korean side dishes and a pot of stew" width="960" height="504" loading="lazy">
+          <figcaption>Moa, Columbia, SC</figcaption>
+        </figure>
+
+        <button type="button" class="toggle-details" aria-expanded="false" aria-controls="moa-details">Show more</button>
+
+        <div class="details" id="moa-details" hidden>
+          <table>
+            <caption>Moa score breakdown</caption>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Atmosphere</th><td>8/10</td></tr>
+              <tr><th scope="row">Presentation</th><td>7/10</td></tr>
+              <tr><th scope="row">Service</th><td>9/10</td></tr>
+              <tr><th scope="row">Food</th><td>7/10</td></tr>
+              <tr><th scope="row">Price Valuation</th><td>6/10</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Overall</th><td>7.4/10</td></tr>
+            </tfoot>
+          </table>
+
+          <h4>Highlights</h4>
+          <ul>
+            <li>Korean restaurant connected to Nibl Dessert and Cafe</li>
+            <li>Great food, with service close behind at 9/10</li>
+          </ul>
+
+          <h4>The Verdict</h4>
+          <p>Moa is the Korean restaurant connected to Nibl. While the food is great, the atmosphere and service are not quite on the level of Halls, which is a block away and at a similar price point.</p>
+        </div>
+
+        <p><a href="#main">Back to top</a></p>
+      </article>
+
+      <article class="card review" id="que-bueno" data-name="Que Bueno" data-type="restaurant" data-cuisine="Mexican" data-price="1" data-score="7.2">
+        <h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Que+Bueno+Mexican+Restaurant+Columbia+SC" target="_blank" rel="noopener">Que Bueno</a></h3>
+        <p class="overall">Overall: 7.2/10</p>
+        <p class="tags">Mexican &middot; $</p>
+
+        <figure>
+          <img src="images/que-bueno.jpg" alt="Enchiladas covered in green and red sauce and melted cheese, with Mexican rice, lettuce, sour cream, and tomatoes" width="960" height="641" loading="lazy">
+          <figcaption>Que Bueno, Columbia, SC</figcaption>
+        </figure>
+
+        <button type="button" class="toggle-details" aria-expanded="false" aria-controls="que-bueno-details">Show more</button>
+
+        <div class="details" id="que-bueno-details" hidden>
+          <table>
+            <caption>Que Bueno score breakdown</caption>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Atmosphere</th><td>6/10</td></tr>
+              <tr><th scope="row">Presentation</th><td>7/10</td></tr>
+              <tr><th scope="row">Service</th><td>7/10</td></tr>
+              <tr><th scope="row">Food</th><td>8/10</td></tr>
+              <tr><th scope="row">Price Valuation</th><td>8/10</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Overall</th><td>7.2/10</td></tr>
+            </tfoot>
+          </table>
+
+          <h4>Highlights</h4>
+          <ul>
+            <li>The combination plate is a really good value</li>
+            <li>The poblano is one of the better ones we've had</li>
+            <li>Two free refills on the horchata</li>
+          </ul>
+
+          <h4>The Verdict</h4>
+          <p>Que Bueno is a Mexican restaurant right behind our apartment, and I've been a really big fan since day one. The combination plate I get is a really good value, and their poblano is one of the better ones I've had. Also, the two free refills on their horchata are awesome.</p>
+        </div>
+
+        <p><a href="#main">Back to top</a></p>
+      </article>
+
+      <article class="card review" id="stoners" data-name="Stoner&#39;s Pizza Joint" data-type="restaurant" data-cuisine="Pizza" data-price="1" data-score="6.2">
+        <h3><a href="https://stonerspizzajoint.com/" target="_blank" rel="noopener">Stoner's Pizza Joint</a></h3>
+        <p class="overall">Overall: 6.2/10</p>
+        <p class="tags">Pizza &middot; $</p>
+
+        <figure>
+          <img src="images/stoners.jpg" alt="A pizza with pepperoni, peppers, olives, and mushrooms" width="960" height="643">
+          <figcaption>Stoner's Pizza Joint, Columbia, SC</figcaption>
+        </figure>
+
+        <button type="button" class="toggle-details" aria-expanded="false" aria-controls="stoners-details">Show more</button>
+
+        <div class="details" id="stoners-details" hidden>
+          <table>
+            <caption>Stoner's Pizza Joint score breakdown</caption>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Atmosphere</th><td>3/10</td></tr>
+              <tr><th scope="row">Presentation</th><td>5.5/10</td></tr>
+              <tr><th scope="row">Service</th><td>5.2/10</td></tr>
+              <tr><th scope="row">Food</th><td>7.5/10</td></tr>
+              <tr><th scope="row">Price Valuation</th><td>9.6/10</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Overall</th><td>6.2/10</td></tr>
+            </tfoot>
+          </table>
+
+          <h4>Highlights</h4>
+          <ul>
+            <li>Best value we've found so far, with a 9.6/10 for price valuation</li>
+            <li>The food scored higher than Halls Chophouse (7.5 vs. 7)</li>
+          </ul>
+
+          <h4>The Verdict</h4>
+          <p>Stoner's is all about value. The pizza is solid for what you pay, but the atmosphere and presentation hold it back. It's a spot for good, cheap pizza, not a night out.</p>
+        </div>
+
+        <p><a href="#main">Back to top</a></p>
+      </article>
+    </section>
+
+    <section id="cafes">
+      <h2>Cafes &amp; Desserts</h2>
+
+      <article class="card review" id="nibl" data-name="Nibl Dessert and Cafe" data-type="cafe" data-cuisine="Desserts &amp; Coffee" data-price="1" data-score="8.0">
+        <h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Nibl+Dessert+and+Cafe+1333+Main+St+Columbia+SC" target="_blank" rel="noopener">Nibl Dessert and Cafe</a></h3>
+        <p class="overall">Overall: 8.0/10</p>
+        <p class="tags">Desserts &amp; Coffee &middot; $</p>
+        <p class="meta">1333 Main St, Columbia, SC</p>
+
+        <figure>
+          <img src="images/nibl.jpg" alt="A slice of burnt cheesecake dusted with powdered sugar next to an iced latte" width="960" height="619" loading="lazy">
+          <figcaption>Nibl Dessert and Cafe, Main Street, Columbia, SC</figcaption>
+        </figure>
+
+        <button type="button" class="toggle-details" aria-expanded="false" aria-controls="nibl-details">Show more</button>
+
+        <div class="details" id="nibl-details" hidden>
+          <table>
+            <caption>Nibl Dessert and Cafe score breakdown</caption>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Atmosphere</th><td>7/10</td></tr>
+              <tr><th scope="row">Presentation</th><td>8/10</td></tr>
+              <tr><th scope="row">Service</th><td>8/10</td></tr>
+              <tr><th scope="row">Food</th><td>9/10</td></tr>
+              <tr><th scope="row">Price Valuation</th><td>8/10</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Overall</th><td>8.0/10</td></tr>
+            </tfoot>
+          </table>
+
+          <h4>Highlights</h4>
+          <ul>
+            <li>Great value on both the coffee and the desserts</li>
+            <li>Jacob's favorite: the mango float cake</li>
+            <li>Highest food score on SpurEatic so far (9/10)</li>
+          </ul>
+
+          <h4>The Verdict</h4>
+          <p>I really think Nibl gives you good value for the coffee and the desserts. You get quality for what you pay, and my favorite by far is the mango float cake. &mdash; Jacob</p>
+        </div>
+
+        <p><a href="#main">Back to top</a></p>
+      </article>
+
+      <article class="card review" id="kaminskys" data-name="Kaminsky&#39;s Dessert Cafe" data-type="cafe" data-cuisine="Desserts &amp; Coffee" data-price="2" data-score="6.6">
+        <h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Kaminskys+Dessert+Cafe+Columbia+SC" target="_blank" rel="noopener">Kaminsky's Dessert Cafe</a></h3>
+        <p class="overall">Overall: 6.6/10</p>
+        <p class="tags">Desserts &amp; Coffee &middot; $$</p>
+
+        <figure>
+          <img src="images/kaminskys.jpg" alt="A dessert case full of labeled cakes, cheesecakes, and pies" width="900" height="500" loading="lazy">
+          <figcaption>Kaminsky's Dessert Cafe, Columbia, SC</figcaption>
+        </figure>
+
+        <button type="button" class="toggle-details" aria-expanded="false" aria-controls="kaminskys-details">Show more</button>
+
+        <div class="details" id="kaminskys-details" hidden>
+          <table>
+            <caption>Kaminsky's Dessert Cafe score breakdown</caption>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Atmosphere</th><td>6/10</td></tr>
+              <tr><th scope="row">Presentation</th><td>6/10</td></tr>
+              <tr><th scope="row">Service</th><td>7/10</td></tr>
+              <tr><th scope="row">Food</th><td>8/10</td></tr>
+              <tr><th scope="row">Price Valuation</th><td>6/10</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Overall</th><td>6.6/10</td></tr>
+            </tfoot>
+          </table>
+
+          <h4>Highlights</h4>
+          <ul>
+            <li>A great late-night spot when you're craving something sweet</li>
+            <li>The Key Lime Pie is among the best we've had</li>
+          </ul>
+
+          <h4>The Verdict</h4>
+          <p>Kaminsky's is a great spot to hit at night when you're craving something sweet. Their Key Lime Pie is among the best I've had, even if it is somewhat on the pricier side.</p>
+        </div>
+
+        <p><a href="#main">Back to top</a></p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a> |
+      <a href="reviews.html">Reviews</a> |
+      <a href="about.html">About</a> |
+      <a href="suggest.html">Suggest a Place</a>
+    </nav>
+    <p>&copy; 2026 SpurEatic. A student project for ITEC 362 at the University of South Carolina.</p>
+  </footer>
+</body>
+</html>

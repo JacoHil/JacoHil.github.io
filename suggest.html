@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Suggest a Columbia, SC restaurant or cafe for SpurEatic to review.">
+  <title>SpurEatic | Suggest a Place</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js" defer></script>
+  <script src="suggest.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <p class="logo"><a href="index.html">SpurEatic</a></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="suggest.html" aria-current="page">Suggest a Place</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="theme-toggle" class="theme-toggle">Dark mode</button>
+  </header>
+
+  <main id="main">
+    <h1>Suggest a Place</h1>
+    <p>Know a Columbia spot we should try? Tell us about it and we might review it next.</p>
+
+    <form class="card" id="suggest-form" action="#" method="post" novalidate>
+      <fieldset>
+        <legend>Your Info</legend>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required aria-describedby="name-error">
+        <p class="error" id="name-error"></p>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required aria-describedby="email-error">
+        <p class="error" id="email-error"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>The Restaurant</legend>
+        <label for="restaurant">Restaurant name</label>
+        <input type="text" id="restaurant" name="restaurant" required aria-describedby="restaurant-error">
+        <p class="error" id="restaurant-error"></p>
+
+        <label for="type">Type of spot</label>
+        <select id="type" name="type">
+          <option value="restaurant">Restaurant</option>
+          <option value="cafe">Cafe or dessert shop</option>
+        </select>
+
+        <label for="area">Area of Columbia</label>
+        <select id="area" name="area">
+          <option value="downtown">Downtown / Main Street</option>
+          <option value="vista">The Vista</option>
+          <option value="five-points">Five Points</option>
+          <option value="forest-acres">Forest Acres</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="reason">Why should we try it?</label>
+        <textarea id="reason" name="reason" rows="4"></textarea>
+      </fieldset>
+
+      <button type="submit">Send Suggestion</button>
+    </form>
+
+    <p id="form-status" class="status" role="status"></p>
+  </main>
+
+  <footer>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a> |
+      <a href="reviews.html">Reviews</a> |
+      <a href="about.html">About</a> |
+      <a href="suggest.html">Suggest a Place</a>
+    </nav>
+    <p>&copy; 2026 SpurEatic. A student project for ITEC 362 at the University of South Carolina.</p>
+  </footer>
+</body>
+</html>

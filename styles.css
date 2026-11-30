@@ -1,0 +1,437 @@
+/* SpurEatic styles */
+
+/* Colors all here so we can change them whenever I want */
+:root {
+  --bg: #faf7f2;
+  --text: #2b2b2b;
+  --accent: #8b2e1f;   /* deep red */
+  --card: #ffffff;
+  --border: #e3ddd3;
+  --muted: #666;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* keeps images from going wider than the screen */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Hidden until a keyboard tabs in */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--accent);
+  color: var(--white);
+  padding: 0.5rem 1rem;
+}
+
+/* outline so keyboard users can see where they are */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* white outline in the red header so it still shows up */
+header a:focus-visible {
+  outline-color: var(--white);
+}
+
+/* Header and the navigation area */
+header {
+  background: var(--accent);
+  color: var(--white);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.logo a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+header nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.5rem;
+}
+
+header nav a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+header nav a:hover,
+header nav a:focus {
+  text-decoration: underline;
+}
+
+/* Highlights the page youre on */
+header nav a[aria-current="page"] {
+  font-weight: bold;
+  border-bottom: 2px solid var(--white);
+}
+
+/*Main conten */
+main {
+  width: min(800px, 100%);
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+
+h1, h2, h3 {
+  color: var(--accent);
+}
+
+/* shrinks the big heading on small screens */
+h1 {
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+}
+
+.hero {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+/* Used for each review and each person */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.card img,
+.hero img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* puts the reviewers side by side, drops to one column when theres no room */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+
+  .card {
+    margin-bottom: 0;
+  }
+
+  /* portrait photos, keeps faces in frame instead of cropping the middle */
+  img {
+    object-position: top;
+  }
+}
+
+.meta {
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* overall score on each review, red badge like the figma */
+.overall {
+  display: inline-block;
+  font-size: 1.3rem;
+  font-weight: bold;
+  background: var(--accent);
+  color: var(--white);
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+}
+
+/* photo and caption on each review */
+figure {
+  margin: 0 0 1rem;
+}
+
+figcaption {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* score tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: bold;
+  padding-bottom: 0.5rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--bg);
+}
+
+/* "Restaurants" / "Cafes" label rows in the At a Glance table */
+th[scope="rowgroup"] {
+  color: var(--accent);
+}
+
+tfoot {
+  font-weight: bold;
+}
+
+/* rating categories and reviewer facts */
+dt {
+  font-weight: bold;
+}
+
+dd {
+  margin: 0 0 0.75rem;
+}
+
+
+/* small uppercase labels like the figma */
+h4, caption, legend, label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+/* suggest a place form */
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+legend {
+  font-weight: bold;
+  color: var(--accent);
+  padding: 0 0.5rem;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 1rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+}
+
+button {
+  margin-top: 1.5rem;
+  padding: 0.6rem 1.5rem;
+  font: inherit;
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+/* this makes links keep the color I want */
+a {
+  color: var(--accent);
+}
+
+/* footer */
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+}
+
+/* ---------- Milestone 6 additions ---------- */
+
+/* makes sure anything JavaScript hides with "hidden" really disappears */
+[hidden] {
+  display: none !important;
+}
+
+/* dark mode button in the header */
+.theme-toggle {
+  margin-top: 0;
+  padding: 0.3rem 0.9rem;
+  background: transparent;
+  border: 2px solid var(--white);
+}
+
+/* cuisine and price line under each overall score */
+.tags {
+  font-weight: bold;
+  color: var(--muted);
+  margin: 0.5rem 0 1rem;
+}
+
+/* Find a Review search and dropdowns, side by side, wraps on small screens */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0 1rem;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+
+  button {
+    margin-top: 1rem;
+  }
+}
+
+/* show more / show less button on each review */
+.toggle-details {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+/* quick flash on the review the random button picked */
+.picked {
+  animation: picked-flash 1.5s ease-out;
+}
+
+@keyframes picked-flash {
+  0%, 40% {
+    box-shadow: 0 0 0 4px var(--accent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* "hidden by your filters" message on the reviews page (Milestone 7) */
+#filtered-out p {
+  margin-top: 0;
+}
+
+/* form errors under each field */
+.error {
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0;
+}
+
+input[aria-invalid="true"] {
+  border: 2px solid var(--accent);
+}
+
+/* thank-you / message box under the form, only shows when it has text */
+.status:not(:empty) {
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 6px;
+}
+
+/* dark mode: swaps the color variables when the body has the "dark" class */
+body.dark {
+  --bg: #1c1a18;
+  --text: #ece7e1;
+  --accent: #f08a74;   /* lighter red so headings and links show up on dark */
+  --card: #2a2724;
+  --border: #4a443d;
+  --muted: #b8afa5;
+}
+
+/* keeps the header, score badges and buttons deep red so the white text stays readable */
+body.dark header,
+body.dark .overall,
+body.dark button,
+body.dark .skip-link:focus {
+  background: #8b2e1f;
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea {
+  background: var(--card);
+  color: var(--text);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  header {
+    padding: 1rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+}
+
+/* Phone, stacks the logo on top of the nav */
+@media (max-width: 480px) {
+  header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  header nav ul {
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 1rem 0;
+  }
+}
